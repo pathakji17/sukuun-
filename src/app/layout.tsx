@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Crimson_Text, Inter } from "next/font/google";
+import { getAssetPath } from "@/lib/basePath";
 import "./globals.css";
 
 const crimsonText = Crimson_Text({
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   description:
     "A private, immersive, emotionally-driven digital experience designed to preserve memories.",
   icons: {
-    icon: "/favicon.ico",
+    icon: getAssetPath("/favicon.ico"),
   },
 };
 

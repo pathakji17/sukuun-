@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
+import { checkPassword, setAuthenticated } from '@/lib/clientAuth';
 
 export default function LoginPage() {
   const [password, setPassword] = useState('');
@@ -11,9 +12,8 @@ export default function LoginPage() {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    // Special password for Myra ji
-    if (password === '11juneshaluji') {
-      localStorage.setItem('sukuun_auth', 'true');
+    if (checkPassword(password)) {
+      setAuthenticated();
       router.push('/home');
     } else {
       setError(true);
